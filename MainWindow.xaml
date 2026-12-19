@@ -1,0 +1,382 @@
+﻿<Window x:Class="NDFMS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NDFMS — NGO Donation and Fund Management System"
+        Width="1380" Height="830"
+        MinWidth="1040" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BrushPageBg}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SidebarCol" Width="256" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        
+        <Border x:Name="SidebarBorder" Grid.Column="0" Background="{StaticResource SidebarGradient}" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Logo, Collapse & Tone Controls -->
+                <StackPanel x:Name="BrandHeaderStack" Margin="12,14,12,8">
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BtnThemeToggle" Height="30" Padding="8,0" ToolTip="Toggle Dark / Light Sidebar"
+                                AutomationProperties.Name="Toggle Sidebar Theme" Click="BtnThemeToggle_Click"
+                                HorizontalAlignment="Left" Background="#16FFFFFF" BorderBrush="#2C8EB69B" BorderThickness="1" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="8,4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
+                                                  Fill="{StaticResource BrushSage}" Width="13" Height="13" Stretch="Uniform" VerticalAlignment="Center" />
+                                            <TextBlock x:Name="TxtThemeToggle" Text=" Sidebar" Foreground="{StaticResource BrushMint}" FontSize="11" FontWeight="SemiBold" Margin="5,0,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <Button x:Name="BtnCollapse" Grid.Column="1" Width="30" Height="30" ToolTip="Collapse / Expand Sidebar"
+                                AutomationProperties.Name="Collapse or Expand Sidebar" Click="BtnCollapse_Click"
+                                HorizontalAlignment="Right" Background="#16FFFFFF" BorderBrush="#2C8EB69B" BorderThickness="1" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7">
+                                        <Path x:Name="ChevronPath" Data="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"
+                                              Fill="{StaticResource BrushMint}" Width="14" Height="14" Stretch="Uniform" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+
+                    <Border x:Name="BrandCard" Background="#14FFFFFF" CornerRadius="12" Padding="10,10" BorderBrush="#338EB69B" BorderThickness="1">
+                        <Grid VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="LogoBox" Background="White" CornerRadius="9" Padding="3" Width="44" Height="44" VerticalAlignment="Center">
+                                <Image Source="pack://application:,,,/Assets/logo.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Border>
+                            <StackPanel x:Name="BrandTextPanel" Grid.Column="1" VerticalAlignment="Center" Margin="11,0,0,0">
+                                <TextBlock x:Name="TxtBrandTitle" Text="NDFMS" FontSize="17.5" FontWeight="Bold" Foreground="White" />
+                                <TextBlock x:Name="TxtSidebarOrg" Text="Organization" FontSize="11.5" Foreground="{StaticResource BrushMint}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="RoleBadgeCard" Background="#235347" CornerRadius="8" Padding="10,6" Margin="0,9,0,0">
+                        <TextBlock x:Name="TxtRoleBadge" Text="Super Admin" Foreground="{StaticResource BrushMint}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Dynamic Role Navigation -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="10,2,10,6">
+                    <StackPanel>
+                        <TextBlock x:Name="TxtNavSection" Text="NAVIGATION" FontSize="10" FontWeight="Bold" Foreground="#8EB69B" Margin="10,2,0,4" />
+                        <StackPanel x:Name="NavStack" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Support & Accessibility Controls (Sidebar) -->
+                <Border x:Name="SupportBorder" Grid.Row="2" BorderBrush="#1B4239" BorderThickness="0,1,0,0" Padding="10,8,10,8">
+                    <StackPanel>
+                        <TextBlock x:Name="TxtSupportSection" Text="SUPPORT &amp; ACCESS" FontSize="10" FontWeight="Bold" Foreground="#8EB69B" Margin="10,0,0,4" />
+                        <Button x:Name="BtnSidebarHelp" Style="{StaticResource NavButton}" ToolTip="Interactive Help Chatbot &amp; FAQs"
+                                AutomationProperties.Name="Help Assistant" Click="BtnHelp_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path x:Name="IconSidebarHelp" Data="{StaticResource IconHelp}" Fill="#CBE4D2" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock x:Name="TxtSidebarHelp" Text="Help Assistant" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnSidebarAccess" Style="{StaticResource NavButton}" ToolTip="Accessibility &amp; Display Preferences"
+                                AutomationProperties.Name="Accessibility Settings" Click="BtnSidebarAccess_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path x:Name="IconSidebarAccess" Data="{StaticResource IconAccessibility}" Fill="#CBE4D2" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock x:Name="TxtSidebarAccess" Text="Accessibility" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- User Footer -->
+                <Border x:Name="SidebarFooter" Grid.Row="3" Background="#051F20" BorderBrush="#1B4239" BorderThickness="0,1,0,0" Padding="14,12">
+                    <StackPanel>
+                        <StackPanel x:Name="UserInfoPanel">
+                            <TextBlock x:Name="TxtUserFullName" Text="User" Foreground="White" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="TxtUserName" Text="@username" Foreground="{StaticResource BrushSage}" FontSize="11.5" Margin="0,1,0,10" />
+                        </StackPanel>
+                        <Grid x:Name="FooterBtnGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="BtnPwFooter" Content="Password" Height="32" FontSize="12" Click="BtnChangePassword_Click"
+                                    AutomationProperties.Name="Change Password"
+                                    Background="#163832" Foreground="{StaticResource BrushMint}" BorderBrush="#235347" BorderThickness="1" Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#235347" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button x:Name="BtnLogoutFooter" Grid.Column="2" Content="Log Out" Height="32" FontSize="12" Click="BtnLogout_Click"
+                                    AutomationProperties.Name="Log Out"
+                                    Background="#2E1B1B" Foreground="#FCD6D6" BorderBrush="#6E2E2E" BorderThickness="1" Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#4A2323" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Header Bar -->
+            <Border Grid.Row="0" Background="White" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="0,0,0,1" Padding="24,13">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="BtnBackDash" Content="← Dashboard" Visibility="Collapsed" Click="BtnBackDash_Click"
+                                    Background="#EAF4EC" Foreground="{StaticResource BrushForest}" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1"
+                                    FontSize="11.5" FontWeight="SemiBold" Padding="8,3" Margin="0,0,10,0" Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <TextBlock x:Name="TxtPageTitle" Text="Dashboard" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource BrushDeepest}" />
+                        </StackPanel>
+                        <TextBlock x:Name="TxtPageSub" Text="Overview" FontSize="12.5" Foreground="{DynamicResource BrushMutedText}" Margin="0,2,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Busy Indicator -->
+                        <Border x:Name="BusyBadge" Visibility="Collapsed" Background="{StaticResource BrushMint}" BorderBrush="{StaticResource BrushSage}" BorderThickness="1" CornerRadius="9" Padding="10,6" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <ProgressBar IsIndeterminate="True" Width="56" Height="6" Foreground="{StaticResource BrushEmerald}" Background="White" BorderThickness="0" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock x:Name="TxtBusy" Text="Working..." FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource BrushForest}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Online / Offline Cloud Status Pill -->
+                        <Button x:Name="BtnCloudStatus" Height="34" Margin="0,0,8,0" ToolTip="Click to view online/offline storage details &amp; test cloud connection"
+                                AutomationProperties.Name="Online or Offline Storage Status" Click="BtnCloudStatus_Click"
+                                Background="#EAF4EC" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,0">
+                                        <ContentPresenter VerticalAlignment="Center" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Opacity" Value="0.86" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="DotCloud" Width="8" Height="8" Fill="#235347" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <Path x:Name="IconCloud" Data="{StaticResource IconCloud}" Fill="{StaticResource BrushEmerald}" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock x:Name="TxtCloudStatus" Text="Checking..." FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource BrushForest}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Verify Document Seal -->
+                        <Button x:Name="BtnVerifyDoc" Height="34" Margin="0,0,8,0" ToolTip="Verify Donation Receipt or Voucher Seal"
+                                AutomationProperties.Name="Verify Document Seal" Click="BtnVerifyDoc_Click"
+                                Background="White" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,0">
+                                        <TextBlock Text="Verify Seal" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource BrushForest}" VerticalAlignment="Center" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="{StaticResource BrushMint}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Notification / Alerts Popup Bell -->
+                        <Button x:Name="BtnBell" Width="40" Height="34" Margin="0,0,8,0" ToolTip="Alerts &amp; Action Center"
+                                AutomationProperties.Name="Open Alerts Center" Click="BtnBell_Click"
+                                Background="White" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8">
+                                        <Grid>
+                                            <Path Data="{StaticResource IconBell}" Fill="{StaticResource BrushForest}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Border x:Name="BellBadge" Background="{DynamicResource BrushCoral}" CornerRadius="7" Padding="4,0" MinWidth="15" Height="15"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,3,0" Visibility="Collapsed">
+                                                <TextBlock x:Name="TxtBellCount" Text="0" Foreground="White" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="{StaticResource BrushMint}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Date Pill -->
+                        <Border Background="#F2F8F3" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1" CornerRadius="8" Padding="11,7">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconCalendar}" Fill="{StaticResource BrushEmerald}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                <TextBlock x:Name="TxtHeaderDate" Text="Dec 01, 2026" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource BrushForest}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Scrollable Animated Page Host + Help Chatbot Drawer + Toast Overlay -->
+            <Grid Grid.Row="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,18">
+                    <ContentControl x:Name="PageHost">
+                        <ContentControl.RenderTransform>
+                            <TranslateTransform x:Name="PageSlide" Y="0" />
+                        </ContentControl.RenderTransform>
+                    </ContentControl>
+                </ScrollViewer>
+
+                <!-- Slide-Over Help Chatbot & FAQ Drawer -->
+                <Border x:Name="HelpDrawer" Width="396" HorizontalAlignment="Right" Visibility="Collapsed"
+                        Background="White" BorderBrush="{StaticResource BrushSage}" BorderThickness="1.2,0,0,0"
+                        Effect="{StaticResource CardShadow}">
+                    <Border.RenderTransform>
+                        <TranslateTransform x:Name="HelpSlide" X="396" />
+                    </Border.RenderTransform>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Background="{StaticResource HeroCardGradient}" Padding="18,14">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtHelpTitle" Text="NDFMS Assistant" FontSize="16" FontWeight="Bold" Foreground="White" />
+                                    <TextBlock Text="Ask questions, check live status, or browse FAQs" FontSize="11.5" Foreground="{StaticResource BrushMint}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Button Content="Close" HorizontalAlignment="Right" VerticalAlignment="Center" Click="BtnCloseHelp_Click"
+                                        Background="#26FFFFFF" Foreground="White" BorderThickness="0" Padding="10,4" FontSize="11.5" Cursor="Hand" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Chat / FAQ Switcher -->
+                        <Border Grid.Row="1" Background="#F2F8F3" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="0,0,0,1" Padding="14,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="TabChatBtn" Content="Chat Assistant" Height="32" Click="TabChat_Click"
+                                        Background="{StaticResource BrushEmerald}" Foreground="White" FontWeight="SemiBold" FontSize="12.5" BorderThickness="0" Cursor="Hand" />
+                                <Button x:Name="TabFaqBtn" Grid.Column="2" Content="FAQs" Height="32" Click="TabFaq_Click"
+                                        Background="White" Foreground="{StaticResource BrushForest}" FontWeight="SemiBold" FontSize="12.5" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1" Cursor="Hand" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Tab 1: Chat Assistant -->
+                        <Grid x:Name="ChatPanel" Grid.Row="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <ScrollViewer x:Name="ChatScroll" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="14,12">
+                                <StackPanel x:Name="ChatHistory" />
+                            </ScrollViewer>
+
+                            <Border Grid.Row="1" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="0,1,0,0" Padding="12,8,12,4" Background="#F8FCF9">
+                                <WrapPanel x:Name="ChatChips" />
+                            </Border>
+
+                            <Border Grid.Row="2" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="0,1,0,0" Padding="12,10" Background="White">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtHelpAsk" Style="{StaticResource ModernTextBox}" Height="36" FontSize="12.5"
+                                             ToolTip="Ask about balances, alerts, offline status, approvals, or shortcuts" KeyDown="TxtHelpAsk_KeyDown" />
+                                    <Button Grid.Column="2" Content="Ask" Height="36" Padding="16,0" Style="{StaticResource PrimaryButton}" Click="BtnHelpSend_Click" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- Tab 2: Searchable FAQs -->
+                        <Grid x:Name="FaqPanel" Grid.Row="2" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Border Padding="14,10" BorderBrush="{DynamicResource BrushBorder}" BorderThickness="0,0,0,1" Background="#F8FCF9">
+                                <TextBox x:Name="TxtFaqSearch" Style="{StaticResource SearchTextBox}" Tag="Filter FAQs..." TextChanged="TxtFaqSearch_TextChanged" />
+                            </Border>
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="14,10">
+                                <StackPanel x:Name="FaqList" />
+                            </ScrollViewer>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Auto-Dismissing Toast Stack -->
+                <StackPanel x:Name="ToastHost" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,22,0" IsHitTestVisible="True" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

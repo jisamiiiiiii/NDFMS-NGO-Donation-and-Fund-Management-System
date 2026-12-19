@@ -1,0 +1,28 @@
+# Build & IDE outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets / local configuration
+/appsettings.json
+
+# Root-level unrelated, deliverable, and scratch media files
+/Northstar_Lab_Exam/
+/IT11L_Case_Study_Scenario2_Hospital_Network.docx
+/FULL_3rd_DELIVERABLE_NDFMS.wps
+/FULL_FINAL_DELIVERABLE_NDFMS.docx
+/FULL_FINAL_DELIVERABLE_NDFMS.pdf
+/bg of login-register.jpg
+/bg of login-register (2).jpg
+/DB PATH GUIDE.png
+/logo ngo.png
+/THEME COLORS.jpg
